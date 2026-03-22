@@ -10,7 +10,7 @@ using RimWorld;
 
 namespace PokeWorld
 {
-	[HarmonyPatch(typeof(GenPlace), "TryPlaceThing", new Type[] { typeof(Thing), typeof(IntVec3), typeof(Map), typeof(ThingPlaceMode), typeof(Action<Thing, int>), typeof(Predicate<IntVec3>), typeof(Rot4) })]
+	[HarmonyPatch(typeof(GenPlace), "TryPlaceThing", new Type[] { typeof(Thing), typeof(IntVec3), typeof(Map), typeof(ThingPlaceMode), typeof(Action<Thing, int>), typeof(Predicate<IntVec3>), typeof(Nullable<Rot4>), typeof(int) })]
 	class GenPlace_TryPlaceThing_Patch
 	{
 		public static bool Prefix(Thing __0, IntVec3 __1, Map __2, ref bool __result)
