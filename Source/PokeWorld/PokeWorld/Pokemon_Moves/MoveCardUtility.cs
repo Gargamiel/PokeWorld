@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using LudeonTK;
 using RimWorld;
 using Verse;
 using UnityEngine;
@@ -121,7 +122,7 @@ namespace PokeWorld
 			}
             else
             {
-				Widgets.Label(rect4, kvp.Key.verb.defaultProjectile.projectile.GetDamageAmount(1).ToString());
+				Widgets.Label(rect4, kvp.Key.verb.defaultProjectile.projectile.GetDamageAmount(1f, null, null).ToString());
 				Widgets.Label(rect5, kvp.Key.verb.range.ToString());
 			}
 			Rect rect6 = rect;
@@ -199,7 +200,7 @@ namespace PokeWorld
 				}
                 else if (md.verb != null)
                 {
-					text += "\n\n" + "PW_PowerRangedMove".Translate(md.verb.defaultProjectile.projectile.GetDamageAmount(1), md.verb.range);
+					text += "\n\n" + "PW_PowerRangedMove".Translate(md.verb.defaultProjectile.projectile.GetDamageAmount(1f, null, null), md.verb.range);
 				}
                 if (!pawn.TryGetComp<CompPokemon>().moveTracker.HasUnlocked(md))
                 {

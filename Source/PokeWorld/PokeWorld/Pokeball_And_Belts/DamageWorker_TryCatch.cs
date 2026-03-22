@@ -96,7 +96,7 @@ namespace PokeWorld
 										if (Find.Storyteller.difficulty.allowBigThreats && Rand.Value < 0.5f)
 										{
 											Room pawnRoom = pawn.GetRoom();
-											List<Pawn> raceMates = pawn.Map.mapPawns.AllPawnsSpawned;
+											IReadOnlyList<Pawn> raceMates = pawn.Map.mapPawns.AllPawnsSpawned;
 											for (int i = 0; i < raceMates.Count; i++)
 											{
 												if (pawn != raceMates[i] && raceMates[i].def == pawn.def && raceMates[i].Faction == pawn.Faction && raceMates[i].Position.InHorDistOf(pawn.Position, 24f) && raceMates[i].GetRoom() == pawnRoom)

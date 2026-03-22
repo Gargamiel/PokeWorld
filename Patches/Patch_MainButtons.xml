@@ -8,7 +8,7 @@
         <defName>PW_Pokedex</defName>
         <label>pokédex</label>
     	<description>View the encyclopedia of all Pokémon you have caught.</description>
-    	<tabWindowClass>Pokeworld.MainTabWindow_Pokedex</tabWindowClass>
+    	<tabWindowClass>PokeWorld.MainTabWindow_Pokedex</tabWindowClass>
     	<order>63</order>
   	  </MainButtonDef>
     </value>

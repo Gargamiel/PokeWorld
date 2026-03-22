@@ -9,14 +9,14 @@ using RimWorld;
 
 namespace PokeWorld
 {
-	[HarmonyPatch(typeof(PawnUtility), "GetManhunterOnDamageChance", new Type[] { typeof(Pawn), typeof(float), typeof(Thing) })]
+	[HarmonyPatch(typeof(PawnUtility), "GetManhunterOnDamageChance", new Type[] { typeof(Pawn), typeof(Thing), typeof(float) })]
 	class PawnUtility_GetManhunterOnDamageChance_Patch
 	{
-		public static void Postfix(Pawn __0, float __1, Thing __2, ref float __result)
+		public static void Postfix(Pawn __0, Thing __1, float __2, ref float __result)
 		{
-			if(__2 != null)
+			if(__1 != null)
             {
-				Pawn instigator = __2 as Pawn;
+				Pawn instigator = __1 as Pawn;
 				CompPokemon instigatorComp = instigator.TryGetComp<CompPokemon>();
 				if(instigatorComp != null)
                 {

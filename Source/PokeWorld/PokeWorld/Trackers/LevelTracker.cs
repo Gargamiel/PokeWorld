@@ -347,7 +347,7 @@ namespace PokeWorld
                 }
             }
             evolution.playerSettings.animalsReleased = pokemon.playerSettings.animalsReleased;
-            evolution.playerSettings.AreaRestriction = pokemon.playerSettings.AreaRestriction;
+            evolution.playerSettings.AreaRestrictionInPawnCurrentMap = pokemon.playerSettings.AreaRestrictionInPawnCurrentMap;
             evolution.playerSettings.displayOrder = pokemon.playerSettings.displayOrder;
             evolution.playerSettings.followDrafted = pokemon.playerSettings.followDrafted;
             evolution.playerSettings.followFieldwork = pokemon.playerSettings.followFieldwork;

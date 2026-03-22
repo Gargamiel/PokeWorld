@@ -13,8 +13,6 @@ namespace PokeWorld
     {
 		private List<Pawn> justDesignated = new List<Pawn>();
 
-		public override int DraggableDimensions => 2;
-
 		protected override DesignationDef Designation => DefDatabase<DesignationDef>.GetNamed("PW_PutInBall");
 
 		public Designator_PutInBall()

@@ -62,7 +62,7 @@ namespace PokeWorld
 				else if (pawn.meleeVerbs.TryMeleeAttack(thing, job.verbToUse) && pawn.CurJob != null && pawn.jobs.curDriver == this)
 				{
 					numMeleeAttacksMade++;
-					if (base.TargetA.Thing.Destroyed || ((p = thing as Pawn) != null && !startedIncapacitated && p.Downed) || (p != null && p.IsInvisible()))
+					if (base.TargetA.Thing.Destroyed || ((p = thing as Pawn) != null && !startedIncapacitated && p.Downed) || (p != null && InvisibilityUtility.IsPsychologicallyInvisible(p)))
 					{
 						EndJobWith(JobCondition.Succeeded);
 						if (pawn.Faction != null && pawn.Faction.IsPlayer && PokemonMasterUtility.IsPokemonInMasterRange(pawn))
@@ -89,7 +89,7 @@ namespace PokeWorld
 			if (job.attackDoorIfTargetLost)
 			{
 				Thing thing;
-				using (PawnPath pawnPath = base.Map.pathFinder.FindPath(pawn.Position, base.TargetA.Cell, TraverseParms.For(pawn, Danger.Deadly, TraverseMode.PassDoors)))
+				using (PawnPath pawnPath = base.Map.pathFinder.FindPathNow(pawn.Position, base.TargetA, TraverseParms.For(pawn, Danger.Deadly, TraverseMode.PassDoors), null, PathEndMode.Touch, null))
 				{
 					if (!pawnPath.Found)
 					{

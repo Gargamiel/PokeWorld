@@ -66,7 +66,7 @@ namespace PokeWorld
 			if (source.Any())
 			{
 				
-				if (source.TryRandomElementByWeight((PawnKindDef x) => Mathf.Lerp(0.2f, 1f, x.RaceProps.wildness), out singlePokemonKind))
+				if (source.TryRandomElementByWeight((PawnKindDef x) => Mathf.Lerp(0.2f, 1f, StatExtension.GetStatValueAbstract(x.race, StatDefOf.Wildness, null)), out singlePokemonKind))
 				{
 
 				}

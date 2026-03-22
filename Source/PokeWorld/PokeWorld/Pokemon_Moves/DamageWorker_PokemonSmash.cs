@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using LudeonTK;
 using RimWorld;
 using RimWorld.Planet;
 using UnityEngine;
@@ -85,7 +86,7 @@ namespace PokeWorld
 			Func<ThingDef, float, bool, string> bluntBodyStunChance = delegate (ThingDef d, float dam, bool onHead)
 			{
 				SimpleCurve obj = (onHead ? DamageDefOf.Blunt.bluntStunChancePerDamagePctOfCorePartToHeadCurve : DamageDefOf.Blunt.bluntStunChancePerDamagePctOfCorePartToBodyCurve);
-				Pawn pawn2 = PawnGenerator.GeneratePawn(new PawnGenerationRequest(d.race.AnyPawnKind, Find.FactionManager.FirstFactionOfDef(d.race.AnyPawnKind.defaultFactionType), PawnGenerationContext.NonPlayer, -1, forceGenerateNewPawn: true));
+				Pawn pawn2 = PawnGenerator.GeneratePawn(new PawnGenerationRequest(d.race.AnyPawnKind, Find.FactionManager.FirstFactionOfDef(d.race.AnyPawnKind.defaultFactionDef), PawnGenerationContext.NonPlayer, -1, forceGenerateNewPawn: true));
 				float x = dam / d.race.body.corePart.def.GetMaxHealth(pawn2);
 				Find.WorldPawns.PassToWorld(pawn2, PawnDiscardDecideMode.Discard);
 				return Mathf.Clamp01(obj.Evaluate(x)).ToStringPercent();
@@ -97,7 +98,7 @@ namespace PokeWorld
 			list.Add(new TableDataGetter<ThingDef>("body size\n* health scale", (ThingDef d) => (d.race.baseHealthScale * d.race.baseBodySize).ToString("F2")));
 			list.Add(new TableDataGetter<ThingDef>("core part\nhealth", delegate (ThingDef d)
 			{
-				Pawn pawn = PawnGenerator.GeneratePawn(new PawnGenerationRequest(d.race.AnyPawnKind, Find.FactionManager.FirstFactionOfDef(d.race.AnyPawnKind.defaultFactionType), PawnGenerationContext.NonPlayer, -1, forceGenerateNewPawn: true));
+				Pawn pawn = PawnGenerator.GeneratePawn(new PawnGenerationRequest(d.race.AnyPawnKind, Find.FactionManager.FirstFactionOfDef(d.race.AnyPawnKind.defaultFactionDef), PawnGenerationContext.NonPlayer, -1, forceGenerateNewPawn: true));
 				float maxHealth = d.race.body.corePart.def.GetMaxHealth(pawn);
 				Find.WorldPawns.PassToWorld(pawn, PawnDiscardDecideMode.Discard);
 				return maxHealth;

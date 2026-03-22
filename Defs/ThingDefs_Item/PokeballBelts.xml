@@ -217,7 +217,7 @@
       </li>
     </verbs>
     <comps>
-      <li Class="CompProperties_Reloadable">
+      <li Class="CompProperties_ApparelReloadable">
         <maxCharges>20</maxCharges>
         <destroyOnEmpty>true</destroyOnEmpty>
         <hotKey>Misc4</hotKey>
@@ -290,7 +290,7 @@
       </li>
     </verbs>
     <comps>
-      <li Class="CompProperties_Reloadable">
+      <li Class="CompProperties_ApparelReloadable">
         <maxCharges>20</maxCharges>
         <destroyOnEmpty>true</destroyOnEmpty>
         <hotKey>Misc4</hotKey>
@@ -363,7 +363,7 @@
       </li>
     </verbs>
     <comps>
-      <li Class="CompProperties_Reloadable">
+      <li Class="CompProperties_ApparelReloadable">
         <maxCharges>20</maxCharges>
         <destroyOnEmpty>true</destroyOnEmpty>
         <hotKey>Misc4</hotKey>
@@ -436,7 +436,7 @@
       </li>
     </verbs>
     <comps>
-      <li Class="CompProperties_Reloadable">
+      <li Class="CompProperties_ApparelReloadable">
         <maxCharges>20</maxCharges>
         <destroyOnEmpty>true</destroyOnEmpty>
         <hotKey>Misc4</hotKey>
@@ -500,7 +500,7 @@
       </li>
     </verbs>
     <comps>
-      <li Class="CompProperties_Reloadable">
+      <li Class="CompProperties_ApparelReloadable">
         <maxCharges>3</maxCharges>
         <destroyOnEmpty>true</destroyOnEmpty>
         <hotKey>Misc4</hotKey>

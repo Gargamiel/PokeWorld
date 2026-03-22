@@ -13,8 +13,6 @@ namespace PokeWorld
 	{
 		private List<CryptosleepBall> justDesignated = new List<CryptosleepBall>();
 
-		public override int DraggableDimensions => 2;
-
 		protected override DesignationDef Designation => DefDatabase<DesignationDef>.GetNamed("PW_PutInPortableComputer");
 
 		public Designator_PutInPortableComputer()

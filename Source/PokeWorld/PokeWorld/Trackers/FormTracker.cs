@@ -1,8 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using RimWorld;
 using Verse;
 using UnityEngine;
@@ -89,7 +86,7 @@ namespace PokeWorld
                     }
                     command_Action.defaultDesc = "PW_ChangeForm".Translate();
                     command_Action.hotKey = KeyBindingDefOf.Misc3;
-                    command_Action.icon = ContentFinder<Texture2D>.Get(pokemonHolder.Drawer.renderer.graphics.nakedGraphic.path + "_east");
+                    command_Action.icon = ContentFinder<Texture2D>.Get(pokemonHolder.Drawer.renderer.BodyGraphic.path + "_east");
                     yield return command_Action;
                 }
             }
@@ -157,7 +154,7 @@ namespace PokeWorld
         private void ReturnToBaseForm()
         {
             currentFormIndex = -1;
-            pokemonHolder.Drawer.renderer.graphics.ResolveAllGraphics();
+            SetGraphicsDirty();
         }
         private void ChangeInto(PokemonForm form)
         {
@@ -166,11 +163,12 @@ namespace PokeWorld
             {
                 FleckMaker.ThrowDustPuff(pokemonHolder.Position, pokemonHolder.Map, 2f);
             }
-            pokemonHolder.Drawer.renderer.graphics.ResolveAllGraphics();
+            SetGraphicsDirty();
         }
         private void ChangeIntoFixed(PokemonForm form)
         {
-            currentFormIndex = comp.forms.IndexOf(form);      
+            currentFormIndex = comp.forms.IndexOf(form);
+            SetGraphicsDirty();
         }
         public void FormTick()
         {
@@ -217,7 +215,7 @@ namespace PokeWorld
             {
                 FloatMenuOption floatMenuOption = new FloatMenuOption(form.label.CapitalizeFirst(), delegate
                 {
-                    if(comp.forms[currentFormIndex] != form)
+                    if(currentFormIndex == -1 || comp.forms[currentFormIndex] != form)
                     {
                         ChangeInto(form);
                     }
@@ -232,6 +230,13 @@ namespace PokeWorld
             FloatMenu floatMenu = new FloatMenu(list);
             floatMenu.vanishIfMouseDistant = true;
             Find.WindowStack.Add(floatMenu);
+        }
+        private void SetGraphicsDirty()
+        {
+            if (pokemonHolder?.Drawer?.renderer != null)
+            {
+                pokemonHolder.Drawer.renderer.SetAllGraphicsDirty();
+            }
         }
 
         public void ExposeData()
