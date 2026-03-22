@@ -38,8 +38,7 @@ namespace PokeWorld
 		}
 	}
 
-	[HarmonyPatch(typeof(Mineable))]
-	[HarmonyPatch("TrySpawnYield")]
+	[HarmonyPatch(typeof(Mineable), "TrySpawnYield", new Type[] { typeof(Map), typeof(float), typeof(bool), typeof(Pawn) })]
 	public class Mineable_TrySpawnYield_Patch
 	{
 		public static void Postfix(Mineable __instance, Map __0, Pawn __3)
@@ -133,4 +132,3 @@ namespace PokeWorld
 		}
     }
 }
-
