@@ -21,7 +21,7 @@
   <Operation Class="PatchOperationReplace">
     <xpath>/Defs/ScenarioDef[defName="Crashlanded"]/scenario/parts/li[@Class="ScenPart_StartingAnimal"]</xpath>
     <value>
-      <li Class="Pokeworld.ScenPart_StartingPokemon">
+      <li Class="PokeWorld.ScenPart_StartingPokemon">
         <def>PW_StartingPokemon</def>
         <count>1</count>
         <bondToRandomPlayerPawnChance>1.0</bondToRandomPlayerPawnChance>
@@ -43,7 +43,7 @@
   <Operation Class="PatchOperationReplace">
     <xpath>/Defs/ScenarioDef[defName="LostTribe"]/scenario/parts/li[@Class="ScenPart_StartingAnimal"]</xpath>
     <value>
-      <li Class="Pokeworld.ScenPart_StartingPokemon">
+      <li Class="PokeWorld.ScenPart_StartingPokemon">
         <def>PW_StartingPokemon</def>
         <count>3</count>
         <bondToRandomPlayerPawnChance>1.0</bondToRandomPlayerPawnChance>
@@ -70,7 +70,7 @@
   <Operation Class="PatchOperationReplace">
     <xpath>/Defs/ScenarioDef[defName="TheRichExplorer"]/scenario/parts/li[@Class="ScenPart_StartingAnimal"]</xpath>
     <value>
-      <li Class="Pokeworld.ScenPart_StartingPokemon">
+      <li Class="PokeWorld.ScenPart_StartingPokemon">
         <def>PW_StartingPokemon</def>
         <count>1</count>
         <bondToRandomPlayerPawnChance>1.0</bondToRandomPlayerPawnChance>

@@ -23,48 +23,8 @@ namespace PokeWorld
             }
             else
             {
-                __result = DefDatabase<PawnKindDef>.AllDefs.Where((PawnKindDef x) => x.RaceProps.Animal && !x.race.HasComp(typeof(CompPokemon)) && x.RaceProps.wildness < 0.35f && __0.mapTemperature.SeasonAndOutdoorTemperatureAcceptableFor(x.race)).TryRandomElementByWeight((PawnKindDef k) => 0.420000017f - k.RaceProps.wildness, out __1);
+                __result = DefDatabase<PawnKindDef>.AllDefs.Where((PawnKindDef x) => x.RaceProps.Animal && !x.race.HasComp(typeof(CompPokemon)) && StatExtension.GetStatValueAbstract(x.race, StatDefOf.Wildness, null) < 0.35f && __0.mapTemperature.SeasonAndOutdoorTemperatureAcceptableFor(x.race)).TryRandomElementByWeight((PawnKindDef k) => 0.420000017f - StatExtension.GetStatValueAbstract(k.race, StatDefOf.Wildness, null), out __1);
             }
-        }
-    }
-
-    [HarmonyPatch(typeof(ManhunterPackIncidentUtility))]
-    [HarmonyPatch("TryFindManhunterAnimalKind")]
-    class ManhunterPackIncidentUtility_TryFindManhunterAnimalKind_Patch
-    {
-        public static void Postfix(float __0, int __1, out PawnKindDef __2, ref bool __result)
-        {
-            if (PokeWorldSettings.OkforPokemon())
-            {
-                __2 = null;
-                __result = false;
-            }
-            else
-            {
-                IEnumerable<PawnKindDef> source = DefDatabase<PawnKindDef>.AllDefs.Where((PawnKindDef k) => k.RaceProps.Animal && !k.race.HasComp(typeof(CompPokemon)) && k.canArriveManhunter && (__1 == -1 || Find.World.tileTemperatures.SeasonAndOutdoorTemperatureAcceptableFor(__1, k.race)));
-                if (source.Any())
-                {
-                    if (source.TryRandomElementByWeight((PawnKindDef a) => ManhunterPackIncidentUtility.ManhunterAnimalWeight(a, __0), out __2))
-                    {
-                        __result = true;
-                    }
-                    else if (__0 > source.Min((PawnKindDef a) => a.combatPower) * 2f)
-                    {
-                        __2 = source.MaxBy((PawnKindDef a) => a.combatPower);
-                        __result = true;
-                    }
-                    else
-                    {
-                        __2 = null;
-                        __result = false;
-                    }
-                }
-                else
-                {
-                    __2 = null;
-                    __result = false;
-                }                
-            }            
         }
     }
     [HarmonyPatch(typeof(IncidentWorker_Infestation))]
@@ -143,7 +103,7 @@ namespace PokeWorld
     {
         public static void Postfix(Map __0, ref IEnumerable<Pawn> __result)
         {
-            __result = __0.mapPawns.AllPawnsSpawned.Where((Pawn x) => x.RaceProps.Animal && x.Faction == null && x.TryGetComp<CompPokemon>() == null && !x.Position.Fogged(x.Map) && !x.InMentalState && !x.Downed && x.RaceProps.wildness > 0f);
+            __result = __0.mapPawns.AllPawnsSpawned.Where((Pawn x) => x.RaceProps.Animal && x.Faction == null && x.TryGetComp<CompPokemon>() == null && !x.Position.Fogged(x.Map) && !x.InMentalState && !x.Downed && x.GetStatValue(StatDefOf.Wildness) > 0f);
         }
     }
 }

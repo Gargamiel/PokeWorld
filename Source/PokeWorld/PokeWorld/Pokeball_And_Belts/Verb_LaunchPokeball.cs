@@ -90,7 +90,7 @@ namespace PokeWorld
 			if (base.EquipmentSource != null)
 			{
 				base.EquipmentSource.GetComp<CompChangeableProjectile>()?.Notify_ProjectileLaunched();
-				base.EquipmentSource.GetComp<CompReloadable>()?.UsedOnce();
+				base.EquipmentSource.GetComp<CompApparelReloadable>()?.UsedOnce();
 			}
 			Thing launcher = caster;
 			Thing equipment = base.EquipmentSource;
@@ -133,7 +133,7 @@ namespace PokeWorld
 			ThingDef targetCoverDef = randomCoverToMissInto?.def;
 			if (!Rand.Chance(shotReport.AimOnTargetChance_IgnoringPosture))
 			{
-				resultingLine.ChangeDestToMissWild(shotReport.AimOnTargetChance_StandardTarget);
+				resultingLine.ChangeDestToMissWild(shotReport.AimOnTargetChance_StandardTarget, projectile.projectile.flyOverhead, caster.Map);
 				ThrowDebugText("ToWild" + (canHitNonTargetPawnsNow ? "\nchntp" : ""));
 				ThrowDebugText("Wild\nDest", resultingLine.Dest);
 				ProjectileHitFlags projectileHitFlags2 = ProjectileHitFlags.NonTargetWorld;

@@ -62,7 +62,7 @@ namespace PokeWorld
 				}
 				else
 				{
-					jobDriver_CraftPokemon2.workLeft = curJob3.bill.recipe.WorkAmountTotal(unfinishedThing3?.Stuff);
+					jobDriver_CraftPokemon2.workLeft = curJob3.bill.recipe.WorkAmountTotal(unfinishedThing3);
 					if (unfinishedThing3 != null)
 					{
 						unfinishedThing3.workLeft = jobDriver_CraftPokemon2.workLeft;
@@ -109,7 +109,7 @@ namespace PokeWorld
 					{
 						unfinishedThing2.workLeft = jobDriver_CraftPokemon.workLeft;
 					}
-					actor2.GainComfortFromCellIfPossible(chairsOnly: true);
+					actor2.GainComfortFromCellIfPossible(1, chairsOnly: true);
 					if (jobDriver_CraftPokemon.workLeft <= 0f)
 					{
 						jobDriver_CraftPokemon.ReadyForNextToil();
@@ -132,7 +132,7 @@ namespace PokeWorld
 				Pawn actor = toil.actor;
 				Job curJob = actor.CurJob;
 				UnfinishedThing unfinishedThing = curJob.GetTarget(TargetIndex.B).Thing as UnfinishedThing;
-				return 1f - ((JobDriver_CraftPokemon)actor.jobs.curDriver).workLeft / curJob.bill.recipe.WorkAmountTotal(unfinishedThing?.Stuff);
+				return 1f - ((JobDriver_CraftPokemon)actor.jobs.curDriver).workLeft / curJob.bill.recipe.WorkAmountTotal(unfinishedThing);
 			});
 			toil.FailOn((Func<bool>)delegate
 			{
@@ -178,7 +178,7 @@ namespace PokeWorld
 			curJob.bill.Notify_IterationCompleted(actor, ingredients);
 			RecordsUtility.Notify_BillDone(actor, list);
 			UnfinishedThing unfinishedThing = curJob.GetTarget(TargetIndex.B).Thing as UnfinishedThing;
-			if (curJob.bill.recipe.WorkAmountTotal(unfinishedThing?.Stuff) >= 10000f && list.Count > 0)
+			if (curJob.bill.recipe.WorkAmountTotal(unfinishedThing) >= 10000f && list.Count > 0)
 			{
 				TaleRecorder.RecordTale(TaleDefOf.CompletedLongCraftingProject, actor, list[0].GetInnerIfMinified().def);
 			}

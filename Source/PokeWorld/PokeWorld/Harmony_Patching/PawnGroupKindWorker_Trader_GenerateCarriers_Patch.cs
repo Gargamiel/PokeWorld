@@ -20,11 +20,11 @@ namespace PokeWorld
             IEnumerable<PawnGenOption> kinds = null;
             if (!PokeWorldSettings.OkforPokemon() || PokeWorldSettings.allowNPCPokemonPack == false)
             {
-                kind = __1.carriers.Where((PawnGenOption x) => __0.tile == -1 || (Find.WorldGrid[__0.tile].biome.IsPackAnimalAllowed(x.kind.race) && !x.kind.race.HasComp(typeof(CompPokemon)))).RandomElementByWeight((PawnGenOption x) => x.selectionWeight).kind;          
+                kind = __1.carriers.Where((PawnGenOption x) => __0.tile == -1 || (Find.WorldGrid[__0.tile].PrimaryBiome.IsPackAnimalAllowed(x.kind.race) && !x.kind.race.HasComp(typeof(CompPokemon)))).RandomElementByWeight((PawnGenOption x) => x.selectionWeight).kind;
             }
             else
             {
-                kinds = __1.carriers.Where((PawnGenOption x) => __0.tile == -1 || (Find.WorldGrid[__0.tile].biome.IsPackAnimalAllowed(x.kind.race) && x.kind.race.HasComp(typeof(CompPokemon)) && PokeWorldSettings.GenerationAllowed(x.kind.race.GetCompProperties<CompProperties_Pokemon>().generation)));
+                kinds = __1.carriers.Where((PawnGenOption x) => __0.tile == -1 || (Find.WorldGrid[__0.tile].PrimaryBiome.IsPackAnimalAllowed(x.kind.race) && x.kind.race.HasComp(typeof(CompPokemon)) && PokeWorldSettings.GenerationAllowed(x.kind.race.GetCompProperties<CompProperties_Pokemon>().generation)));
             }
             List<Thing> list = __3.Where((Thing x) => !(x is Pawn)).ToList();
             int i = 0;

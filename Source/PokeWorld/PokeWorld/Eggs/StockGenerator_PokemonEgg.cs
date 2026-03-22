@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using RimWorld;
+using RimWorld.Planet;
 using Verse;
 
 namespace PokeWorld
@@ -18,7 +19,7 @@ namespace PokeWorld
 
 		private List<ThingCategoryDef> excludedCategories;
 
-		public override IEnumerable<Thing> GenerateThings(int forTile, Faction faction = null)
+		public override IEnumerable<Thing> GenerateThings(PlanetTile forTile, Faction faction = null)
 		{
 			List<ThingDef> generatedDefs = new List<ThingDef>();
 			int numThingDefsToUse = thingDefCountRange.RandomInRange;

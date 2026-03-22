@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using LudeonTK;
 using RimWorld;
 using Verse;
 using Verse.AI.Group;
@@ -181,7 +182,7 @@ namespace PokeWorld
 			CreateSustainer();
 		}
 
-		public override void Tick()
+		protected override void Tick()
 		{
 			if (!base.Spawned)
 			{
@@ -189,7 +190,7 @@ namespace PokeWorld
 			}
 			sustainer.Maintain();
 			Vector3 vector = base.Position.ToVector3Shifted();
-			if (Rand.MTBEventOccurs(FilthSpawnMTB, 1f, 1.TicksToSeconds()) && CellFinder.TryFindRandomReachableCellNear(base.Position, base.Map, FilthSpawnRadius, TraverseParms.For(TraverseMode.NoPassClosedDoors), null, null, out var result))
+			if (Rand.MTBEventOccurs(FilthSpawnMTB, 1f, 1.TicksToSeconds()) && CellFinder.TryFindRandomReachableNearbyCell(base.Position, base.Map, FilthSpawnRadius, TraverseParms.For(TraverseMode.NoPassClosedDoors), null, null, out var result, 999))
 			{
 				FilthMaker.TryMakeFilth(result, base.Map, filthTypes.RandomElement());
 			}
@@ -253,8 +254,9 @@ namespace PokeWorld
 			}
 		}
 
-		public override void Draw()
+		protected override void DrawAt(Vector3 drawLoc, bool flip = false)
 		{
+			base.DrawAt(drawLoc, flip);
 			Rand.PushState();
 			Rand.Seed = thingIDNumber;
 			for (int i = 0; i < 6; i++)

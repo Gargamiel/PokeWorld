@@ -34,7 +34,7 @@ namespace PokeWorld
 				return false;
 			}
 			Pawn pawn2 = enemyTarget as Pawn;
-			if (pawn2 != null && pawn2.IsInvisible())
+			if (pawn2 != null && InvisibilityUtility.IsPsychologicallyInvisible(pawn2))
 			{
 				__result = null;
 				return false;

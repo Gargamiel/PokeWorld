@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using LudeonTK;
 using Verse;
 using RimWorld;
 
@@ -69,7 +70,7 @@ namespace PokeWorld
 					if (comp != null && comp.shinyTracker != null)
 					{
 						comp.shinyTracker.MakeShiny();
-						pawn.Drawer.renderer.graphics.ResolveAllGraphics();
+						pawn.Drawer.renderer.SetAllGraphicsDirty();
 					}
 				}
 			}

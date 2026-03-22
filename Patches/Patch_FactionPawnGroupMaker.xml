@@ -2,7 +2,7 @@
 <Patch>
 
 	<Operation Class="PatchOperationAdd">
-		<xpath>/Defs/FactionDef[@Name = "OutlanderFactionBase"]/pawnGroupMakers/li[3]/carriers</xpath>
+		<xpath>/Defs/FactionDef[@Name = "OutlanderFactionBase"]/pawnGroupMakers/li[kindDef="Trader"]/carriers</xpath>
 		<value>
 			<PW_Piloswine>6</PW_Piloswine>
 			<PW_Venusaur>2</PW_Venusaur>
@@ -44,7 +44,7 @@
 	</Operation>
 
 	<Operation Class="PatchOperationAdd">
-		<xpath>/Defs/FactionDef[@Name = "TribeBase"]/pawnGroupMakers/li[6]/carriers</xpath>
+		<xpath>/Defs/FactionDef[@Name = "TribeBase"]/pawnGroupMakers/li[kindDef="Trader"]/carriers</xpath>
 		<value>
 			<PW_Piloswine>6</PW_Piloswine>
 			<PW_Venusaur>2</PW_Venusaur>

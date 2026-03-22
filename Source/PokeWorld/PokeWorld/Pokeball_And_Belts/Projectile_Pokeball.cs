@@ -15,7 +15,7 @@ namespace PokeWorld
 	{
 		private int ticksToDetonation;
 		private Sustainer ambientSustainer;
-		public Thing equipment;
+		public new Thing equipment;
 		public float bonusBall;
 
 		public override void ExposeData()
@@ -26,7 +26,7 @@ namespace PokeWorld
 			Scribe_Values.Look(ref bonusBall, "PW_bonusBall", 0);
 		}
 
-		public override void Tick()
+		protected override void Tick()
 		{
 			base.Tick();
 			if (ticksToDetonation > 0)
@@ -67,12 +67,10 @@ namespace PokeWorld
 				this.equipment = equipment;
 				bonusBall = this.equipment.GetStatValue(DefDatabase<StatDef>.GetNamed("PW_BonusBall"));
 				equipmentDef = equipment.def;
-				weaponDamageMultiplier = equipment.GetStatValue(StatDefOf.RangedWeapon_DamageMultiplier);
 			}
 			else
 			{
 				equipmentDef = null;
-				weaponDamageMultiplier = 1f;
 			}
 			destination = usedTarget.Cell.ToVector3Shifted() + Gen.RandomHorizontalVector(0.3f);
 			ticksToImpact = Mathf.CeilToInt(StartingTicksToImpact);

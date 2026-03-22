@@ -103,13 +103,13 @@ namespace PokeWorld
 		public override void TickRare()
 		{
 			base.TickRare();
-			innerContainer.ThingOwnerTickRare();
+			innerContainer.DoTick();
 		}
 
-		public override void Tick()
+		protected override void Tick()
 		{
 			base.Tick();
-			innerContainer.ThingOwnerTick();           
+			innerContainer.DoTick();
 		}
 
 		public virtual void Open()

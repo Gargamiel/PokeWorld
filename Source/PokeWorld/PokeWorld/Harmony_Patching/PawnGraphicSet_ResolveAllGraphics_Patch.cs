@@ -1,44 +1,53 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using System.Reflection;
 using HarmonyLib;
 using Verse;
-using RimWorld;
-
 
 namespace PokeWorld
 {
-    [HarmonyPatch(typeof(PawnGraphicSet))]
-    [HarmonyPatch("ResolveAllGraphics")]
+    [HarmonyPatch(typeof(PawnRenderer), "get_BodyGraphic")]
     class PawnGraphicSet_ResolveAllGraphics_Patch
     {
-        static void Postfix( ref PawnGraphicSet __instance)
+        private static readonly FieldInfo PawnField = AccessTools.Field(typeof(PawnRenderer), "pawn");
+
+        static void Postfix(PawnRenderer __instance, ref Graphic __result)
         {
-            CompPokemon compPokemon = __instance.pawn.TryGetComp<CompPokemon>();
-            if(compPokemon != null)
+            if (__result == null || PawnField == null || __result.data == null || string.IsNullOrEmpty(__result.path))
             {
-                bool flag = false;
-                string texPath = "";
-                if (compPokemon.formTracker != null)
-                {
-                    texPath += compPokemon.formTracker.GetCurrentFormKey();
-                    flag = true;
-                }
-                if (compPokemon.shinyTracker != null && compPokemon.shinyTracker.isShiny)
-                {
-                    texPath += "Shiny";
-                    flag = true;
-                }
-                if (flag)
-                {
-                    GraphicData graphicData = new GraphicData();
-                    graphicData.CopyFrom(__instance.nakedGraphic.data);
-                    graphicData.texPath += texPath;
-                    __instance.nakedGraphic = graphicData.Graphic;
-                }
-            }         
+                return;
+            }
+
+            Pawn pawn = PawnField.GetValue(__instance) as Pawn;
+            CompPokemon compPokemon = pawn?.TryGetComp<CompPokemon>();
+            if (compPokemon == null)
+            {
+                return;
+            }
+
+            string suffix = GetTextureSuffix(compPokemon);
+            if (suffix.Length == 0 || __result.path.EndsWith(suffix))
+            {
+                return;
+            }
+
+            GraphicData graphicData = new GraphicData();
+            graphicData.CopyFrom(__result.data);
+            graphicData.texPath = __result.path + suffix;
+            __result = graphicData.Graphic;
+        }
+
+        private static string GetTextureSuffix(CompPokemon compPokemon)
+        {
+            string texPathSuffix = string.Empty;
+            if (compPokemon.formTracker != null)
+            {
+                texPathSuffix += compPokemon.formTracker.GetCurrentFormKey();
+            }
+            if (compPokemon.shinyTracker != null && compPokemon.shinyTracker.isShiny)
+            {
+                texPathSuffix += "Shiny";
+            }
+            return texPathSuffix;
         }
     }
 }

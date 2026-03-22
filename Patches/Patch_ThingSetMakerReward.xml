@@ -2,7 +2,7 @@
 
 <Patch>
   <Operation Class="PatchOperationAdd">
-    <xpath>/Defs/ThingSetMakerDef[defName="Reward_ItemsStandard"]/root/options/li[1]/thingSetMaker/options</xpath>
+    <xpath>/Defs/ThingSetMakerDef[defName="Reward_ItemsStandard"]/root/options/li/thingSetMaker[@Class="ThingSetMaker_RandomOption"]/options</xpath>
     <value>      
       <li>
         <weight>1.2</weight>

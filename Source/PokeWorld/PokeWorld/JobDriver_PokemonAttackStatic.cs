@@ -55,7 +55,7 @@ namespace PokeWorld
 					if (base.TargetA.HasThing)
 					{
 						Pawn pawn3 = base.TargetA.Thing as Pawn;
-						if (base.TargetA.Thing.Destroyed || (pawn3 != null && !startedIncapacitated && pawn3.Downed) || (pawn3 != null && pawn3.IsInvisible()))
+						if (base.TargetA.Thing.Destroyed || (pawn3 != null && !startedIncapacitated && pawn3.Downed) || (pawn3 != null && InvisibilityUtility.IsPsychologicallyInvisible(pawn3)))
 						{
 							EndJobWith(JobCondition.Succeeded);
 							if (pawn.Faction != null && pawn.Faction.IsPlayer && PokemonMasterUtility.IsPokemonInMasterRange(pawn))
